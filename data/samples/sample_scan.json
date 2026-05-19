@@ -1,0 +1,162 @@
+[
+  {
+    "id": "CVE-2024-21762",
+    "title": "Fortinet FortiOS SSL VPN — Remote Code Execution",
+    "description": "A out-of-bounds write vulnerability in Fortinet FortiOS SSL VPN allows a remote, unauthenticated attacker to execute arbitrary code or commands via specially crafted HTTP requests. This vulnerability is being actively exploited in the wild.",
+    "cvss_score": 9.8,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "severity": "CRITICAL",
+    "affected_host": "192.168.1.5",
+    "affected_port": 443,
+    "affected_component": "FortiOS 7.4.0 - 7.4.2",
+    "solution": "Upgrade to FortiOS 7.4.3 or later. If immediate patching is not possible, disable SSL VPN as a temporary mitigation.",
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-21762",
+      "https://www.fortiguard.com/psirt/FG-IR-24-015"
+    ]
+  },
+  {
+    "id": "CVE-2024-3400",
+    "title": "PAN-OS GlobalProtect — OS Command Injection",
+    "description": "A command injection vulnerability in Palo Alto Networks PAN-OS GlobalProtect feature allows an unauthenticated attacker to execute arbitrary code with root privileges on the firewall. Severity rated maximum due to zero authentication requirement.",
+    "cvss_score": 10.0,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "severity": "CRITICAL",
+    "affected_host": "10.0.0.1",
+    "affected_port": 443,
+    "affected_component": "PAN-OS 11.1.0 - 11.1.2-h3",
+    "solution": "Apply hotfix PAN-OS 10.2.9-h1, 11.0.4-h1, or 11.1.2-h3. Enable Threat Prevention Threat ID 95187.",
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+      "https://security.paloaltonetworks.com/CVE-2024-3400"
+    ]
+  },
+  {
+    "id": "CVE-2023-44487",
+    "title": "HTTP/2 Rapid Reset Attack — DoS",
+    "description": "The HTTP/2 protocol allows a denial of service (server resource consumption) because request cancellation can reset many streams quickly. This is known as the Rapid Reset Attack and affects virtually all HTTP/2 implementations.",
+    "cvss_score": 7.5,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "severity": "HIGH",
+    "affected_host": "10.0.1.20",
+    "affected_port": 443,
+    "affected_component": "nginx 1.24.0",
+    "solution": "Update nginx to 1.25.3+. Configure http2_max_concurrent_streams and limit_req directives as immediate mitigations.",
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2023-44487",
+      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    ]
+  },
+  {
+    "id": "CVE-2024-1709",
+    "title": "ConnectWise ScreenConnect — Authentication Bypass",
+    "description": "An authentication bypass vulnerability in ConnectWise ScreenConnect allows unauthenticated users to access the Setup Wizard. Attackers can create admin accounts and gain full control of the ScreenConnect instance.",
+    "cvss_score": 10.0,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "severity": "CRITICAL",
+    "affected_host": "10.0.2.15",
+    "affected_port": 8040,
+    "affected_component": "ScreenConnect 23.9.7",
+    "solution": "Upgrade to ScreenConnect 23.9.8 or later immediately. If patching is not possible, restrict access to port 8040 via firewall.",
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-1709",
+      "https://www.connectwise.com/company/trust/security-bulletins/connectwise-screenconnect-23.9.8"
+    ]
+  },
+  {
+    "id": "CVE-2024-21887",
+    "title": "Ivanti Connect Secure — Command Injection",
+    "description": "A command injection vulnerability in web components of Ivanti Connect Secure allows authenticated administrators to send specially crafted requests to execute arbitrary commands on the appliance. Often chained with CVE-2023-46805 for unauthenticated exploitation.",
+    "cvss_score": 9.1,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
+    "severity": "CRITICAL",
+    "affected_host": "10.0.0.5",
+    "affected_port": 443,
+    "affected_component": "Ivanti Connect Secure 9.x, 22.x",
+    "solution": "Apply Ivanti patches released January 2024. Run Ivanti Integrity Checker Tool to detect compromise. Factory reset if compromise is suspected.",
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-21887",
+      "https://forums.ivanti.com/s/article/KB-CVE-2023-46805-Authentication-Bypass-CVE-2024-21887-Command-Injection"
+    ]
+  },
+  {
+    "id": "CVE-2024-23897",
+    "title": "Jenkins CLI — Arbitrary File Read",
+    "description": "Jenkins 2.441 and earlier has a path traversal vulnerability in the built-in CLI that allows unauthenticated attackers to read arbitrary files on the Jenkins controller file system. Attackers can use this to read secrets, credentials, and configuration files.",
+    "cvss_score": 9.8,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "severity": "CRITICAL",
+    "affected_host": "10.0.3.10",
+    "affected_port": 8080,
+    "affected_component": "Jenkins 2.441",
+    "solution": "Upgrade to Jenkins 2.442 or LTS 2.426.3. Immediately disable CLI access if upgrade is not possible: set -Djenkins.CLI.disabled=true.",
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-23897",
+      "https://www.jenkins.io/security/advisory/2024-01-24/"
+    ]
+  },
+  {
+    "id": "CVE-2023-20198",
+    "title": "Cisco IOS XE — Privilege Escalation via Web UI",
+    "description": "A vulnerability in the web UI feature of Cisco IOS XE allows a remote, unauthenticated attacker to create an account on an affected system with privilege level 15 access. This effectively gives the attacker full control of the device.",
+    "cvss_score": 10.0,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "severity": "CRITICAL",
+    "affected_host": "10.0.0.254",
+    "affected_port": 443,
+    "affected_component": "Cisco IOS XE 16.x, 17.x",
+    "solution": "Apply Cisco patch immediately. Disable HTTP Server feature if patch cannot be applied: no ip http server and no ip http secure-server.",
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2023-20198",
+      "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-iosxe-webui-privesc-j22SaA4z"
+    ]
+  },
+  {
+    "id": "CVE-2024-27198",
+    "title": "JetBrains TeamCity — Authentication Bypass",
+    "description": "An authentication bypass vulnerability in JetBrains TeamCity allows unauthenticated attackers to perform admin-level actions. This can be used to create new admin users, extract secrets, and achieve remote code execution via build pipeline manipulation.",
+    "cvss_score": 9.8,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "severity": "CRITICAL",
+    "affected_host": "10.0.3.25",
+    "affected_port": 8111,
+    "affected_component": "TeamCity 2023.11.3",
+    "solution": "Upgrade to TeamCity 2023.11.4 immediately. If unable to patch, restrict access to TeamCity server via network controls.",
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-27198",
+      "https://blog.jetbrains.com/teamcity/2024/03/additional-critical-security-issues-affecting-teamcity-on-premises-cve-2024-27198-and-cve-2024-27199-update-to-2023-11-4-now/"
+    ]
+  },
+  {
+    "id": "CVE-2024-6387",
+    "title": "OpenSSH regreSSHion — Remote Code Execution",
+    "description": "A signal handler race condition in OpenSSH's server (sshd) allows unauthenticated remote code execution as root on glibc-based Linux systems. The vulnerability is a regression of CVE-2006-5051.",
+    "cvss_score": 8.1,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "severity": "HIGH",
+    "affected_host": "10.0.1.15",
+    "affected_port": 22,
+    "affected_component": "OpenSSH < 9.8p1",
+    "solution": "Upgrade to OpenSSH 9.8p1. As a temporary mitigation, set LoginGraceTime 0 in sshd_config (note: this may cause DoS under heavy load).",
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-6387",
+      "https://www.qualys.com/2024/07/01/cve-2024-6387/regresshion.txt"
+    ]
+  },
+  {
+    "id": "CVE-2024-38063",
+    "title": "Windows TCP/IP — Remote Code Execution",
+    "description": "A remote code execution vulnerability exists in the Windows TCP/IP stack. An unauthenticated remote attacker could exploit this vulnerability by sending specially crafted IPv6 packets to a Windows host. IPv6 is enabled by default on all modern Windows systems.",
+    "cvss_score": 9.8,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "severity": "CRITICAL",
+    "affected_host": "10.0.4.5",
+    "affected_port": null,
+    "affected_component": "Windows 10/11, Server 2016-2022",
+    "solution": "Apply Microsoft Security Update KB5041578. If patching is not immediate, disable IPv6 via registry: HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters DisabledComponents = 0xFF.",
+    "references": [
+      "https://nvd.nist.gov/vuln/detail/CVE-2024-38063",
+      "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38063"
+    ]
+  }
+]
